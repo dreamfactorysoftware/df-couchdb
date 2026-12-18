@@ -3,6 +3,8 @@ All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
+### Changed
+- With `DF_SCRIPTING_DISABLE=all`, connection strings other than http(s) and the cURL options in `options.curl` that use files, sockets or engines of the instance, set the URL or protocols, or take a callback are refused (503).
 
 ## [0.19.1] - 2026-11-18
 - Laravel 13 package metadata (PHP 8.3 or later).

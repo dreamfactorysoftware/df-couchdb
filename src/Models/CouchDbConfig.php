@@ -4,6 +4,7 @@ namespace DreamFactory\Core\CouchDb\Models;
 use DreamFactory\Core\Database\Components\SupportsExtraDbConfigs;
 use DreamFactory\Core\Exceptions\BadRequestException;
 use DreamFactory\Core\Models\BaseServiceConfigModel;
+use DreamFactory\Core\CouchDb\Services\CouchDb;
 
 /**
  * CouchDbConfig
@@ -30,6 +31,7 @@ class CouchDbConfig extends BaseServiceConfigModel
                 throw new BadRequestException('Database name must be included in the \'dsn\' or as an \'option\' attribute.');
             }
         }
+        CouchDb::checkConfigAvailable(['dsn' => $this->getAttribute('dsn'), 'options' => $this->getAttribute('options')], true);
 
         return parent::validate($data, $throwException);
     }
